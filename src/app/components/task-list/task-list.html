@@ -1,0 +1,32 @@
+<section class="container">
+  <h1>Mi Task Manager</h1>
+
+  <div class="form">
+    <input
+      type="text"
+      placeholder="¿Qué tienes que hacer?"
+      [value]="newTitle()"
+      (input)="onInput($event)"
+      (keyup.enter)="addTask()"
+    />
+    <button (click)="addTask()">Agregar</button>
+  </div>
+
+  @if (tasks().length === 0) {
+    <p class="empty">No tienes tareas. ¡Agrega la primera!</p>
+  } @else {
+    <ul class="list">
+      @for (task of tasks(); track task.id) {
+        <li [class.done]="task.completed">
+          <input
+            type="checkbox"
+            [checked]="task.completed"
+            (change)="toggleTask(task.id)"
+          />
+          <span>{{ task.title }}</span>
+          <button class="delete" (click)="deleteTask(task.id)">✕</button>
+        </li>
+      }
+    </ul>
+  }
+</section>
