@@ -1,9 +1,11 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { Injectable, computed, effect, signal } from '@angular/core';
 import { Task, TaskFilter } from '../models/task';
+
+const STORAGE_KEY = 'tasks';
 
 @Injectable({ providedIn: 'root' })
 export class TaskService {
-  private tasks = signal<Task[]>([]);
+  private tasks = signal<Task[]>(this.loadFromStorage());
 
   readonly allTasks = this.tasks.asReadonly();
   readonly filter = signal<TaskFilter>('all');
@@ -23,6 +25,21 @@ export class TaskService {
   readonly pendingCount = computed(
     () => this.tasks().filter(t => !t.completed).length
   );
+
+  constructor() {
+    effect(() => {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(this.tasks()));
+    });
+  }
+
+  private loadFromStorage(): Task[] {
+    try {
+      const data = localStorage.getItem(STORAGE_KEY);
+      return data ? JSON.parse(data) : [];
+    } catch {
+      return [];
+    }
+  }
 
   addTask(title: string): void {
     const newTask: Task = {
