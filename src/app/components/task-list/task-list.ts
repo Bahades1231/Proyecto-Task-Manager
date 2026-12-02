@@ -15,6 +15,7 @@ export class TaskList{
   tasks = this.taskService.filteredTasks;
   filter = this.taskService.filter;
   pendingCount = this.taskService.pendingCount;
+  completedCount = this.taskService.completedCount;
 
   filters: { value: TaskFilter; label: string }[] = [
   { value: 'all', label: 'Todas' },
@@ -45,5 +46,9 @@ setFilter(filter: TaskFilter) {
 
     deleteTask(id: number) {
     this.taskService.deleteTask(id);
+  }
+
+    clearCompleted() {
+    this.taskService.clearCompleted();
   }
 }

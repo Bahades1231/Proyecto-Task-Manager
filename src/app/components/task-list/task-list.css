@@ -31,6 +31,23 @@ button {
   cursor: pointer;
 }
 
+.filters {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.filters button {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.filters button.active {
+  background: #4f46e5;
+  color: white;
+}
+
 .list {
   list-style: none;
   padding: 0;
@@ -63,21 +80,11 @@ button {
   color: #888;
 }
 
-.filters {
-  display: flex;
-  gap: 0.5rem;
-  justify-content: center;
-  margin-bottom: 1rem;
-}
-
-.filters button {
-  background: #e5e7eb;
-  color: #374151;
-}
-
-.filters button.active {
-  background: #4f46e5;
-  color: white;
+.clear {
+  display: block;
+  margin: 1rem auto 0;
+  background: #fee2e2;
+  color: #b91c1c;
 }
 
 .counter {

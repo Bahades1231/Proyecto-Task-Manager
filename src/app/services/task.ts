@@ -22,6 +22,10 @@ export class TaskService {
     }
   });
 
+  readonly completedCount = computed(
+  () => this.tasks().filter(t => t.completed).length
+  );
+
   readonly pendingCount = computed(
     () => this.tasks().filter(t => !t.completed).length
   );
@@ -63,5 +67,9 @@ export class TaskService {
 
   setFilter(filter: TaskFilter): void {
     this.filter.set(filter);
+  }
+
+  clearCompleted(): void {
+  this.tasks.update(current => current.filter(t => !t.completed));
   }
 }
