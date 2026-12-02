@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { TaskService } from '../../services/task';
+import { TaskFilter } from '../../models/task';
 
 @Component({
   selector: 'app-task-list',
@@ -11,7 +12,20 @@ import { TaskService } from '../../services/task';
 export class TaskList{
   private taskService = inject(TaskService);
 
-  tasks = this.taskService.allTasks;
+  tasks = this.taskService.filteredTasks;
+  filter = this.taskService.filter;
+  pendingCount = this.taskService.pendingCount;
+
+  filters: { value: TaskFilter; label: string }[] = [
+  { value: 'all', label: 'Todas' },
+  { value: 'pending', label: 'Pendientes' },
+  { value: 'completed', label: 'Completadas' },
+];
+
+setFilter(filter: TaskFilter) {
+  this.taskService.setFilter(filter);
+}
+
   newTitle = signal('');
 
   onInput(event: Event) {

@@ -12,6 +12,17 @@
     <button (click)="addTask()">Agregar</button>
   </div>
 
+  <div class="filters">
+  @for (f of filters; track f.value) {
+    <button
+      [class.active]="filter() === f.value"
+      (click)="setFilter(f.value)"
+    >
+      {{ f.label }}
+    </button>
+  }
+</div>
+
   @if (tasks().length === 0) {
     <p class="empty">No tienes tareas. ¡Agrega la primera!</p>
   } @else {
@@ -29,4 +40,5 @@
       }
     </ul>
   }
+  <p class="counter">{{ pendingCount() }} tarea(s) pendiente(s)</p>
 </section>
