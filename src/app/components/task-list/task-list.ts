@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { TaskService } from '../../services/task';
 import { TaskFilter } from '../../models/task';
+import { ThemeService } from '../../services/theme';
 
 @Component({
   selector: 'app-task-list',
@@ -9,25 +10,30 @@ import { TaskFilter } from '../../models/task';
   styleUrl: './task-list.css',
 })
 
-export class TaskList{
+export class TaskList {
   private taskService = inject(TaskService);
+  private themeService = inject(ThemeService);
 
   tasks = this.taskService.filteredTasks;
   filter = this.taskService.filter;
   pendingCount = this.taskService.pendingCount;
+  darkMode = this.themeService.darkMode;
   completedCount = this.taskService.completedCount;
+  newTitle = signal('');
+  editingId = signal<number | null>(null);
+  editTitle = signal('');
+
 
   filters: { value: TaskFilter; label: string }[] = [
-  { value: 'all', label: 'Todas' },
-  { value: 'pending', label: 'Pendientes' },
-  { value: 'completed', label: 'Completadas' },
-];
+    { value: 'all', label: 'Todas' },
+    { value: 'pending', label: 'Pendientes' },
+    { value: 'completed', label: 'Completadas' },
+  ];
 
-setFilter(filter: TaskFilter) {
-  this.taskService.setFilter(filter);
-}
+  setFilter(filter: TaskFilter) {
+    this.taskService.setFilter(filter);
+  }
 
-  newTitle = signal('');
 
   onInput(event: Event) {
     const input = event.target as HTMLInputElement;
@@ -40,15 +46,41 @@ setFilter(filter: TaskFilter) {
     this.newTitle.set('');
   }
 
-    toggleTask(id: number) {
+  toggleTask(id: number) {
     this.taskService.toggleTask(id);
   }
 
-    deleteTask(id: number) {
+  deleteTask(id: number) {
     this.taskService.deleteTask(id);
   }
 
-    clearCompleted() {
+  clearCompleted() {
     this.taskService.clearCompleted();
+  }
+
+  startEdit(id: number, currentTitle: string) {
+    this.editingId.set(id);
+    this.editTitle.set(currentTitle);
+  }
+
+  onEditInput(event: Event) {
+    const input = event.target as HTMLInputElement;
+    this.editTitle.set(input.value);
+  }
+
+  saveEdit() {
+    const id = this.editingId();
+    if (id === null) return;
+    this.taskService.updateTask(id, this.editTitle());
+    this.cancelEdit();
+  }
+
+  cancelEdit() {
+    this.editingId.set(null);
+    this.editTitle.set('');
+  }
+
+  toggleTheme() {
+    this.themeService.toggle();
   }
 }

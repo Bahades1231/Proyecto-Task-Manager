@@ -1,1 +1,35 @@
 /* You can add global styles to this file, and also import other style files */
+:root {
+  --bg: #ffffff;
+  --text: #111827;
+  --muted: #666666;
+  --border: #e5e7eb;
+  --input-border: #cccccc;
+  --input-bg: #ffffff;
+  --primary: #4f46e5;
+  --secondary-bg: #e5e7eb;
+  --secondary-text: #374151;
+  --danger: #e11d48;
+  --danger-bg: #fee2e2;
+  --danger-text: #b91c1c;
+}
+
+body.dark {
+  --bg: #111827;
+  --text: #f9fafb;
+  --muted: #9ca3af;
+  --border: #374151;
+  --input-border: #4b5563;
+  --input-bg: #1f2937;
+  --secondary-bg: #374151;
+  --secondary-text: #e5e7eb;
+  --danger-bg: #450a0a;
+  --danger-text: #fca5a5;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.2s, color 0.2s;
+}

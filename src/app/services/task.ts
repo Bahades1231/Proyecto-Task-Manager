@@ -61,6 +61,15 @@ export class TaskService {
     );
   }
 
+  updateTask(id: number, title: string): void {
+    const trimmed = title.trim();
+    if (!trimmed) return;
+
+   this.tasks.update(current =>
+      current.map(t => (t.id === id ? { ...t, title: trimmed } : t))
+    );
+  }
+
   deleteTask(id: number): void {
     this.tasks.update(current => current.filter(t => t.id !== id));
   }

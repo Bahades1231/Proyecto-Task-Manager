@@ -1,5 +1,10 @@
 <section class="container">
+  <div class="header">
   <h1>Mi Task Manager</h1>
+  <button class="theme-toggle" (click)="toggleTheme()">
+    {{ darkMode() ? 'Modo Claro' : 'Modo Oscuro' }}
+  </button>
+</div>
 
   <div class="form">
     <input
@@ -34,7 +39,23 @@
             [checked]="task.completed"
             (change)="toggleTask(task.id)"
           />
-          <span>{{ task.title }}</span>
+
+          @if (editingId() === task.id) {
+            <input
+              class="edit-input"
+              type="text"
+              [value]="editTitle()"
+              (input)="onEditInput($event)"
+              (keyup.enter)="saveEdit()"
+              (keyup.escape)="cancelEdit()"
+              (blur)="saveEdit()"
+            />
+          } @else {
+            <span (dblclick)="startEdit(task.id, task.title)">
+              {{ task.title }}
+            </span>
+          }
+
           <button class="delete" (click)="deleteTask(task.id)">✕</button>
         </li>
       }

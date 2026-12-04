@@ -5,28 +5,41 @@
   font-family: system-ui, sans-serif;
 }
 
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
 h1 {
-  text-align: center;
+  margin: 0;
+}
+
+.theme-toggle {
+  background: var(--secondary-bg);
+  color: var(--secondary-text);
 }
 
 .form {
   display: flex;
   gap: 0.5rem;
-  margin-bottom: 1.5rem;
+  margin: 1.5rem 0;
 }
 
 .form input {
   flex: 1;
   padding: 0.6rem;
-  border: 1px solid #ccc;
+  border: 1px solid var(--input-border);
   border-radius: 6px;
+  background: var(--input-bg);
+  color: var(--text);
 }
 
 button {
   padding: 0.6rem 1rem;
   border: none;
   border-radius: 6px;
-  background: #4f46e5;
+  background: var(--primary);
   color: white;
   cursor: pointer;
 }
@@ -39,12 +52,12 @@ button {
 }
 
 .filters button {
-  background: #e5e7eb;
-  color: #374151;
+  background: var(--secondary-bg);
+  color: var(--secondary-text);
 }
 
 .filters button.active {
-  background: #4f46e5;
+  background: var(--primary);
   color: white;
 }
 
@@ -58,37 +71,48 @@ button {
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--border);
 }
 
 .list li span {
   flex: 1;
+  cursor: pointer;
 }
 
 .done span {
   text-decoration: line-through;
-  color: #999;
+  color: var(--muted);
+}
+
+.edit-input {
+  flex: 1;
+  padding: 0.4rem;
+  border: 1px solid var(--primary);
+  border-radius: 6px;
+  font-size: 1rem;
+  background: var(--input-bg);
+  color: var(--text);
 }
 
 .delete {
   background: transparent;
-  color: #e11d48;
+  color: var(--danger);
 }
 
 .empty {
   text-align: center;
-  color: #888;
+  color: var(--muted);
 }
 
 .clear {
   display: block;
   margin: 1rem auto 0;
-  background: #fee2e2;
-  color: #b91c1c;
+  background: var(--danger-bg);
+  color: var(--danger-text);
 }
 
 .counter {
   text-align: center;
-  color: #666;
+  color: var(--muted);
   font-size: 0.9rem;
 }
